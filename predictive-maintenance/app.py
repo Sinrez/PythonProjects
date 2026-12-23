@@ -5,6 +5,16 @@ import json
 
 st.set_page_config(page_title="Прогноз отказов оборудования", layout="wide")
 
+COLUMN_NAMES_RU = {
+    "type": "Тип продукта (L/M/H)",
+    "air_temp": "Температура воздуха, K",
+    "process_temp": "Температура процесса, K",
+    "rot_speed": "Скорость вращения, rpm",
+    "torque": "Крутящий момент, Nm",
+    "tool_wear": "Износ инструмента, min",
+    "failure": "Отказ (0/1)",
+}
+
 @st.cache_resource
 def load_model():
     return joblib.load("model.pkl")
@@ -37,7 +47,12 @@ tab1, tab2 = st.tabs(["📊 Витрина данных", "🔮 Предсказ
 
 with tab1:
     st.subheader("Фрагмент датасета")
-    st.dataframe(df.head(20), use_container_width=True)
+    df_display = df.head(20).rename(columns=COLUMN_NAMES_RU)
+    st.dataframe(df_display, width='stretch')
+    st.caption(
+        "Температуры указаны в Кельвинах (K): °C = K − 273,15. "
+        "Тип продукта: L — Low, M — Medium, H — High (вариант качества)."
+    )
 
     st.subheader("Распределение отказов")
     st.bar_chart(df['failure'].value_counts())

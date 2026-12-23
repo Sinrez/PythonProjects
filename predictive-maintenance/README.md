@@ -19,10 +19,17 @@ class_weight='balanced'.
 ## Метрики
 См. `metrics.json` (accuracy, precision, recall, F1, ROC-AUC).
 
+## Требования
+- Python 3.14 (проверено на 3.14.4)
+- pip 26.0.1
+
 ## Запуск
 
 1. Установите зависимости:
+python -m venv venv
+venv\Scripts\activate        # Windows
 pip install -r requirements.txt
+streamlit run app.py
 
 2. Запустите приложение:
 streamlit run app.py
