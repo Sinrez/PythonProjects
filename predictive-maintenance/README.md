@@ -8,6 +8,8 @@
 Датасет AI4I 2020 Predictive Maintenance (UCI):
 https://archive.ics.uci.edu/ml/machine-learning-databases/00601/ai4i2020.csv
 
+Важно наличие связи перед запуском.
+
 Признаки: тип станка, температура воздуха, температура процесса,
 скорость вращения, крутящий момент, износ инструмента.
 Целевая переменная: отказ оборудования (0/1).
@@ -23,18 +25,21 @@ class_weight='balanced'.
 - Python 3.14 (проверено на 3.14.4)
 - pip 26.0.1
 
-## Запуск
+## Порядок запуска
 
-1. Установите зависимости:
-python -m venv venv
-venv\Scripts\activate        # Windows
-pip install -r requirements.txt
-streamlit run app.py
+1. Установить зависимости:
+   pip install -r requirements.txt
 
-2. Запустите приложение:
-streamlit run app.py
+2. (Опционально) Воспроизвести обучение модели:
+   открыть notebook.ipynb и выполнить все ячейки (Run All).
+   Это создаст/обновит model.pkl, metrics.json, feature_importance.csv.
 
-3. Откройте http://localhost:8501
+3. Запустить веб-приложение:
+   streamlit run app.py
+
+Примечание: файлы model.pkl, metrics.json, feature_importance.csv уже лежат
+в репозитории, поэтому шаг 2 можно пропустить — приложение сразу загрузит
+готовую модель.
 
 ## Структура
 - `notebook.ipynb` — анализ данных, обучение и оценка модели
